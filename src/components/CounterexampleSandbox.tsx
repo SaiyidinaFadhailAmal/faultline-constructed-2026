@@ -14,46 +14,51 @@ interface Props {
 }
 
 export function CounterexampleSandbox({ config, forcedValue }: Props) {
-  const [sliderVal, setSliderVal] = useState<number>(config.defaultValue);
+  const clampVal = (v: number) => Math.max(config.min, Math.min(config.max, v));
+  const [sliderVal, setSliderVal] = useState<number>(() => clampVal(config.defaultValue));
 
   useEffect(() => {
-    setSliderVal(config.defaultValue);
-  }, [config.evaluatorKey, config.defaultValue]);
+    setSliderVal(clampVal(config.defaultValue));
+  }, [config.evaluatorKey, config.defaultValue, config.min, config.max]);
 
   useEffect(() => {
     if (forcedValue !== null && forcedValue !== undefined) {
-      setSliderVal(forcedValue);
+      setSliderVal(clampVal(forcedValue));
     }
-  }, [forcedValue]);
+  }, [forcedValue, config.min, config.max]);
+
+  const safeBreakVal = clampVal(config.breakingValue);
+  const safeDefaultVal = clampVal(config.defaultValue);
+  const safeSliderVal = clampVal(sliderVal);
 
   const plotEval = useMemo(() => {
     if (config.kind !== "function_plot") return null;
     return evaluateFunctionPlot(
       config.evaluatorKey,
-      sliderVal,
+      safeSliderVal,
       config.min,
       config.max,
       config.customStudentExpr,
       config.customTrueExpr
     );
-  }, [config, sliderVal]);
+  }, [config, safeSliderVal]);
 
   const areaEval = useMemo(() => {
     if (config.kind !== "area_model") return null;
-    return evaluateAreaModel(sliderVal, 3);
-  }, [config.kind, sliderVal]);
+    return evaluateAreaModel(safeSliderVal, 3);
+  }, [config.kind, safeSliderVal]);
 
   const traceEval = useMemo(() => {
     if (config.kind !== "trace_stepper") return null;
-    return evaluateTraceStepper(config.evaluatorKey, sliderVal);
-  }, [config, sliderVal]);
+    return evaluateTraceStepper(config.evaluatorKey, safeSliderVal);
+  }, [config, safeSliderVal]);
 
   const isBreaking =
     (plotEval?.divergesAtCurrent ?? false) ||
     (areaEval ? areaEval.missingArea > 0 : false) ||
     (traceEval?.diverges ?? false);
 
-  const atBreakingAlready = Math.abs(sliderVal - config.breakingValue) < 1e-6;
+  const atBreakingAlready = Math.abs(safeSliderVal - safeBreakVal) < 1e-6;
 
   return (
     <div className="space-y-3">
@@ -65,13 +70,13 @@ export function CounterexampleSandbox({ config, forcedValue }: Props) {
         <button
           type="button"
           onClick={() =>
-            setSliderVal(atBreakingAlready ? config.defaultValue : config.breakingValue)
+            setSliderVal(atBreakingAlready ? safeDefaultVal : safeBreakVal)
           }
           className="btn-flash shrink-0 self-start sm:self-auto px-3 py-1.5 text-xs whitespace-nowrap"
         >
           {atBreakingAlready
-            ? `Reset (${config.defaultValue})`
-            : `Trigger Break (${config.breakingValue})`}
+            ? `Reset (${safeDefaultVal})`
+            : `Trigger Break (${safeBreakVal})`}
         </button>
       </div>
 
@@ -83,7 +88,7 @@ export function CounterexampleSandbox({ config, forcedValue }: Props) {
             className="font-mono text-xs font-semibold text-white"
           >
             {config.sliderLabel}:{" "}
-            <span className="text-[#e4f85b] tabular-nums">{sliderVal}</span>
+            <span className="text-[#e4f85b] tabular-nums">{safeSliderVal}</span>
           </label>
           <span
             className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold uppercase whitespace-nowrap ${
@@ -99,8 +104,8 @@ export function CounterexampleSandbox({ config, forcedValue }: Props) {
           min={config.min}
           max={config.max}
           step={config.step}
-          value={sliderVal}
-          onChange={(e) => setSliderVal(Number(e.target.value))}
+          value={safeSliderVal}
+          onChange={(e) => setSliderVal(clampVal(Number(e.target.value)))}
           className="mt-2 w-full accent-[#e4f85b] cursor-pointer"
         />
       </div>
@@ -158,7 +163,7 @@ export function CounterexampleSandbox({ config, forcedValue }: Props) {
                 }
                 if (currentSeg) trueSegments.push(currentSeg);
 
-                const curXpx = mapX(sliderVal);
+                const curXpx = mapX(safeSliderVal);
                 const pillX = Math.max(padL + 30, Math.min(600 - padR - 30, curXpx));
                 const curStudentNum = Number(plotEval.currentStudentY);
                 const curTrueNum = plotEval.currentTrueY.startsWith("UNDEFINED")
@@ -215,7 +220,7 @@ export function CounterexampleSandbox({ config, forcedValue }: Props) {
                       fontFamily="Martian Mono, monospace"
                       fontWeight="700"
                     >
-                      x={sliderVal}
+                      x={safeSliderVal}
                     </text>
 
                     <path d={studentPath} fill="none" stroke="#9ca3af" strokeWidth="2.2" strokeDasharray="6 4" />

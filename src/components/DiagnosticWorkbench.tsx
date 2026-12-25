@@ -659,11 +659,17 @@ export function DiagnosticWorkbench() {
                 }
                 className="btn-flash px-3 py-1.5 text-xs shrink-0 whitespace-nowrap"
               >
-                {stageTab === "xray"
-                  ? "Next: Prereq DAG →"
-                  : stageTab === "dag"
-                    ? "Next: Counterexample →"
-                    : "Back to X-Ray"}
+                {report.misconception.code === "NONE"
+                  ? stageTab === "xray"
+                    ? "Inspect DAG (0 Gaps) →"
+                    : stageTab === "dag"
+                      ? "Boundary Audit →"
+                      : "Back to X-Ray"
+                  : stageTab === "xray"
+                    ? "Next: Prereq DAG →"
+                    : stageTab === "dag"
+                      ? "Next: Counterexample →"
+                      : "Back to X-Ray"}
               </button>
             </div>
           </div>
@@ -748,41 +754,43 @@ export function DiagnosticWorkbench() {
                 )}
               </div>
 
-              {/* Single-row progressive hint pill bar (replaces 3 stacked accordions) */}
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="font-mono text-[10px] text-[#666964] mr-1">Hints:</span>
-                  {report.socraticHints.map((hint) => {
-                    const active = activeHintTier === hint.tier;
-                    return (
-                      <button
-                        key={hint.tier}
-                        type="button"
-                        aria-expanded={active}
-                        onClick={() => setActiveHintTier(active ? null : hint.tier)}
-                        className={`rounded-lg border px-2.5 py-1 font-mono text-[10.5px] font-semibold transition-colors cursor-pointer ${
-                          active
-                            ? "border-[#0d0e0d] bg-[#0d0e0d] text-[#e4f85b]"
-                            : "border-[#d8dbd5] bg-[#f5f6f3] text-[#4b4e4a] hover:border-[#0d0e0d] hover:text-[#0d0e0d]"
-                        }`}
-                      >
-                        Tier {hint.tier}
-                      </button>
-                    );
-                  })}
-                </div>
-                {selectedHint && (
-                  <div className="rounded-xl border border-[#d8dbd5] bg-[#f5f6f3] px-3 py-2 text-xs leading-relaxed text-[#0d0e0d]">
-                    <span className="font-mono text-[10px] font-bold text-[#4c5900] uppercase mr-1.5">
-                      {selectedHint.label}:
-                    </span>
-                    {selectedHint.prompt}
+              {/* Single-row progressive hint pill bar (hidden on clean TRUE_MASTERY controls) */}
+              {report.misconception.code !== "NONE" && (
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-mono text-[10px] text-[#666964] mr-1">Hints:</span>
+                    {report.socraticHints.map((hint) => {
+                      const active = activeHintTier === hint.tier;
+                      return (
+                        <button
+                          key={hint.tier}
+                          type="button"
+                          aria-expanded={active}
+                          onClick={() => setActiveHintTier(active ? null : hint.tier)}
+                          className={`rounded-lg border px-2.5 py-1 font-mono text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                            active
+                              ? "border-[#0d0e0d] bg-[#0d0e0d] text-[#e4f85b]"
+                              : "border-[#d8dbd5] bg-[#f5f6f3] text-[#4b4e4a] hover:border-[#0d0e0d] hover:text-[#0d0e0d]"
+                          }`}
+                        >
+                          Tier {hint.tier}
+                        </button>
+                      );
+                    })}
                   </div>
-                )}
-              </div>
+                  {selectedHint && (
+                    <div className="rounded-xl border border-[#d8dbd5] bg-[#f5f6f3] px-3 py-2 text-xs leading-relaxed text-[#0d0e0d]">
+                      <span className="font-mono text-[10px] font-bold text-[#4c5900] uppercase mr-1.5">
+                        {selectedHint.label}:
+                      </span>
+                      {selectedHint.prompt}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Isomorphic Transfer Check */}
-              <div className="border-t border-[#e3e5e0] pt-3 space-y-2">
+              <div className={report.misconception.code === "NONE" ? "space-y-2" : "border-t border-[#e3e5e0] pt-3 space-y-2"}>
                 {report.transferChallenge.options.length === 0 ? (
                   <div className="rounded-xl border border-[#157a43] bg-[#e8f6ee] px-3 py-2.5 text-xs text-[#0f5a31] leading-relaxed">
                     <strong>Verified Clean Mastery:</strong> {report.transferChallenge.instruction}

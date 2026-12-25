@@ -371,6 +371,51 @@ describe("Counterexample Math & Dynamic Custom Math Plotting", () => {
     expect(atTwo.currentTrueY).toBe("49");
   });
 
+  it("keeps every dynamic customPlot breakingValue strictly inside [min, max] with live divergence and custom probe text", async () => {
+    const cases = [
+      {
+        domain: "algebra" as const,
+        problemPrompt: "Expand (m + 4)^2.",
+        studentWork: "Step 1: Square both terms -> m^2 + 16",
+        studentFinalAnswer: "m^2 + 16",
+      },
+      {
+        domain: "algebra" as const,
+        problemPrompt: "Simplify -(k - 6)",
+        studentWork: "Step 1: -(k - 6) = -k - 6",
+        studentFinalAnswer: "-k - 6",
+      },
+      {
+        domain: "calculus" as const,
+        problemPrompt: "Find d/dx of (3x + 1)^3.",
+        studentWork: "Step 1: Power rule -> 3(3x + 1)^2",
+        studentFinalAnswer: "3(3x + 1)^2",
+      },
+    ];
+
+    for (const c of cases) {
+      const report = await runHybridDiagnosis(c, { useAi: false, bypassCache: true });
+      const lab = report.counterexampleLab;
+      expect(lab.evaluatorKey).toBe("custom_math");
+      expect(lab.breakingValue).toBeGreaterThanOrEqual(lab.min);
+      expect(lab.breakingValue).toBeLessThanOrEqual(lab.max);
+      expect(lab.defaultValue).toBeGreaterThanOrEqual(lab.min);
+      expect(lab.defaultValue).toBeLessThanOrEqual(lab.max);
+      const breakEval = evaluateFunctionPlot(
+        "custom_math",
+        lab.breakingValue,
+        lab.min,
+        lab.max,
+        lab.customStudentExpr,
+        lab.customTrueExpr
+      );
+      expect(breakEval.divergesAtCurrent).toBe(true);
+      // Ensure hardcoded (x + 3)^2 preset probe text never leaks into custom work
+      expect(report.perturbationProbe.prompt).not.toContain("(2 + 3)");
+      expect(report.perturbationProbe.actualTruth).not.toContain("(x + 3)");
+    }
+  });
+
   it("ALG-03 area model & CS-01 recursion stepper expose boundary divergence", () => {
     expect(evaluateAreaModel(0, 3).missingArea).toBe(0);
     expect(evaluateAreaModel(3, 3).missingArea).toBe(18);

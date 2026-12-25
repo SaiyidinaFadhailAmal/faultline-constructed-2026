@@ -379,13 +379,20 @@ async function main() {
       id: "FM-03",
       title: "Prompt-Only Socratic Leaks vs. LeakGuard Specificity Trade-off",
       category: "Safety vs. Personalization",
-      observedFailure: `Even with an explicit anti-spoiler Socratic prompt, Baseline B still leaked answers in ${socraticLeakCases.length}/45 (${socraticSummary.answerLeakRate.toFixed(
-        1
-      )}%) diagnostic cases (Vanilla leaked ${vanillaLeakCases.length}/45 = ${vanillaSummary.answerLeakRate.toFixed(
-        1
-      )}%). FaultLine's Layer-3 LeakGuard enforced ${hybridSummary.answerLeakRate.toFixed(
-        1
-      )}% leakage (blocking ${totalBlockedLeaks} draft leaks), occasionally substituting less personalized fallback hints.`,
+      observedFailure:
+        socraticLeakCases.length > 0
+          ? `Even with an explicit anti-spoiler Socratic prompt, Baseline B still leaked answers in ${socraticLeakCases.length}/45 (${socraticSummary.answerLeakRate.toFixed(
+              1
+            )}%) diagnostic cases (Vanilla leaked ${vanillaLeakCases.length}/45 = ${vanillaSummary.answerLeakRate.toFixed(
+              1
+            )}%). FaultLine's Layer-3 LeakGuard enforced ${hybridSummary.answerLeakRate.toFixed(
+              1
+            )}% leakage (blocking ${totalBlockedLeaks} draft leaks), occasionally substituting less personalized fallback hints.`
+          : `While strict Socratic prompting held Baseline B to 0/45 (0.0%) direct leaks (vs. Vanilla's ${vanillaLeakCases.length}/45 = ${vanillaSummary.answerLeakRate.toFixed(
+              1
+            )}%), FaultLine's own live Gemini escalations still produced ${totalBlockedLeaks} draft leaks — all caught and rewritten by Layer-3 LeakGuard to guarantee ${hybridSummary.answerLeakRate.toFixed(
+              1
+            )}% leakage, occasionally trading conversational personalization for hard zero-leak safety.`,
       plannedMitigation:
         "Run a single constrained regeneration pass explicitly banning the intercepted tokens before falling back to deterministic Socratic templates.",
     },

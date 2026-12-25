@@ -32,10 +32,10 @@ Legend: ⬜ todo · ⏳ in progress · 🛑 waiting on user · ✅ done · ⏭ s
 | P5 Frontend — G3 | ✅ | Next.js 15 + White/Charcoal/Lime UI (`/`, `/evaluation`, `/pilot`), mobile `<640px` swipeable SVG DAG, Bastani *PNAS* hero anchor | 2026-12-25 14:25 |
 | P6 Backend | ✅ | Real `mathjs` compile/derivative verifier, de-leaked generic CS tracer, 28-node/29-edge DAG, fixed Layer-1 `LeakGuard`, server-only `transferKeys.ts`, `gemini-3.1-flash-lite` | 2026-12-25 14:25 |
 | P7 Integration & P7.5 Eval Lab | ✅ | Final 55-case 4-way benchmark with **full 28-node + 29-edge DAG parity** (`2026-12-25T08:05:11Z`: FaultLine 100% Fragile/Macro-F1/Root/Valid/0.0% Leak vs Socratic 26.7%/64.4%/80% Valid) | 2026-12-25 15:05 |
-| P8 Testing | ✅ | `npm run verify` green (`tsc` 0 err · **34/34 Vitest tests** · `next build` 10 routes · **0/23 client JS chunks leak keys**) | 2026-12-25 15:31 |
-| P9 Production Deploy | ✅ | Live on **https://faultline-constructed-2026-delta.vercel.app** (`10/10` smoke checks incl. uncached `LIVE_HYBRID` 1399ms) | 2026-12-25 15:09 |
+| P8 Testing | ✅ | `npm run verify` green (`tsc` 0 err · **35/35 Vitest tests** · `next build` 10 routes · **0/23 client JS chunks leak keys**) | 2026-12-25 16:28 |
+| P9 Production Deploy | ✅ | Live on **https://faultline-constructed-2026-delta.vercel.app** (`10/10` smoke checks incl. uncached `LIVE_HYBRID` 1399ms; redeployed with custom-plot & probe fixes) | 2026-12-25 16:36 |
 | P10 Score & Polish — G5 | ✅ | 3 fresh-context panels: `7.13 → 8.01 → 8.71 / 10.0` (Zero P0/P1 blockers) | 2026-12-25 15:35 |
-| P11 Submission — G6 | 🛑 | MIT `LICENSE`, clean git commits on `main` (`0` secrets), 1280×720 cover thumbnails (`evidence/cover-thumbnail.png` + `-dark.png`), Full HD 1:36 MP4 + `-nomusic.mp4` + `.srt` + `transcript.md` + `publish.md` rendered & QA-checked. Waiting on user for GitHub remote push, YouTube upload & Devpost final submit! | 2026-12-25 15:36 |
+| P11 Submission — G6 | 🛑 | MIT `LICENSE`, clean git commits on `main` (`0` secrets), unclipped 1280×720 cover thumbnails (`evidence/cover-thumbnail.png` + `-dark.png`), re-recorded & QA-verified Full HD 1:37 MP4 (synced `08:05 UTC` benchmark, live `Trigger Break (3)`, live `/pilot` + `FM-01`, exact DOM rings) + `-nomusic.mp4` + `.srt` + `transcript.md` + `publish.md`. Waiting on user for GitHub remote push, YouTube upload & Devpost final submit! | 2026-12-25 17:06 |
 
 ## Now
 

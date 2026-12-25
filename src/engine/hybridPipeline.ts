@@ -5,7 +5,7 @@ import { PRESET_REPORTS } from "@/data/presets";
 import { SECONDARY_SCHEMA_PACKS } from "@/data/schemaPacks";
 import { analyzeCsWork } from "@/engine/csTracer";
 import { auditAndSanitizeHints, detectAnswerLeak } from "@/engine/leakGuard";
-import { analyzeMathWork, PROTECTED_ANSWERS_BY_CODE } from "@/engine/mathVerifier";
+import { analyzeMathWork, PROTECTED_ANSWERS_BY_CODE, safeEvalMath } from "@/engine/mathVerifier";
 import type {
   CounterexampleLabConfig,
   DiagnoseRequest,
@@ -312,7 +312,38 @@ export async function runHybridDiagnosis(
     ? "Your reasoning needs a boundary stress-test before mastery can be verified."
     : rawHeadline;
 
-  const rawPrompt = aiEnrichment?.probePrompt || baseProbe.prompt;
+  // For custom mathjs-verified problems, synthesize live probe details for the submitted expression
+  // instead of leaking hardcoded preset text (e.g. `(x + 3)^2` into a custom `(m + 4)^2` submission).
+  let resolvedProbe = baseProbe;
+  if (detSignal.matched && detSignal.customPlot) {
+    const cp = detSignal.customPlot;
+    const stuAtBreak = safeEvalMath(cp.studentExpr, cp.breakingValue);
+    const trueAtBreak = safeEvalMath(cp.trueExpr, cp.breakingValue);
+    const stuAtDef = safeEvalMath(cp.studentExpr, cp.defaultValue);
+    const trueAtDef = safeEvalMath(cp.trueExpr, cp.defaultValue);
+    const fmtNum = (n: number | null) =>
+      n === null ? "undefined" : Number.isInteger(n) ? `${n}` : n.toFixed(2);
+    const dynamicPrompt =
+      stuAtBreak !== null && trueAtBreak !== null
+        ? `At input = ${cp.breakingValue}, ${cp.trueLabel} evaluates to ${fmtNum(trueAtBreak)} whereas ${cp.studentLabel} evaluates to ${fmtNum(stuAtBreak)}. Open Tab 3 (Counterexample) to inspect the live divergence plot.`
+        : "Open Tab 3 (Counterexample) and drag the test input to observe your submitted rule diverge from the true function.";
+    resolvedProbe = {
+      ...baseProbe,
+      active: verdict === "FRAGILE_RIGHT",
+      prompt: dynamicPrompt,
+      initialCaseLabel: `Check at input = ${cp.defaultValue}`,
+      initialResult:
+        stuAtDef !== null && trueAtDef !== null && Math.abs(stuAtDef - trueAtDef) < 1e-4
+          ? `Both give ${fmtNum(trueAtDef)} (masks flaw)`
+          : `Student: ${fmtNum(stuAtDef)} · True: ${fmtNum(trueAtDef)}`,
+      boundaryInputLabel: `Counterexample (input = ${cp.breakingValue})`,
+      studentRulePredicts: `${cp.studentLabel} = ${fmtNum(stuAtBreak)}`,
+      actualTruth: `${cp.trueLabel} = ${fmtNum(trueAtBreak)} (≠ ${fmtNum(stuAtBreak)})`,
+      options: [],
+    };
+  }
+
+  const rawPrompt = aiEnrichment?.probePrompt || resolvedProbe.prompt;
   const safeProbePrompt = detectAnswerLeak(rawPrompt, protectedTargets)
     ? "Test an edge case (negative, zero, or branch boundary) in the Counterexample Lab."
     : rawPrompt;
@@ -353,7 +384,7 @@ export async function runHybridDiagnosis(
     studentFinalAnswer: req.studentFinalAnswer || "(none)",
     steps: detSignal.steps,
     perturbationProbe: {
-      ...baseProbe,
+      ...resolvedProbe,
       headline: safeProbeHeadline,
       prompt: safeProbePrompt,
     },

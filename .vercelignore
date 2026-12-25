@@ -3,3 +3,4 @@ evidence/.bench-checkpoint.json
 .env*.local
 node_modules
 .next
+demo-video

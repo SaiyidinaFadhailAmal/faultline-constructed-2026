@@ -127,6 +127,36 @@ export function compareMathExpressions(
 }
 
 /**
+ * Picks a clean step-aligned counterexample point strictly inside [min, max]
+ * so CounterexampleSandbox's Trigger Break button never jumps outside the SVG range.
+ */
+function pickPlotBreakValue(
+  studentExpr: string,
+  trueExpr: string,
+  varName: string,
+  min: number,
+  max: number,
+  defaultValue: number,
+  preferred: number[],
+  fallback: number
+): number {
+  const candidates: number[] = [...preferred];
+  for (let x = Math.ceil(min); x <= Math.floor(max); x++) {
+    if (!candidates.includes(x)) candidates.push(x);
+  }
+  for (const pt of candidates) {
+    if (pt < min || pt > max || Math.abs(pt - defaultValue) < 1e-6) continue;
+    const s = safeEvalMath(studentExpr, pt, varName);
+    const t = safeEvalMath(trueExpr, pt, varName);
+    if (s === null && t === null) continue;
+    if (s === null || t === null || Math.abs(s - t) > 0.05) {
+      return pt;
+    }
+  }
+  return Math.max(min, Math.min(max, fallback));
+}
+
+/**
  * Canonical protected answers per misconception schema (augmented dynamically per problem).
  */
 export const PROTECTED_ANSWERS_BY_CODE: Record<string, string[]> = {
@@ -308,7 +338,16 @@ export function analyzeMathWork(
               min: -6,
               max: 6,
               defaultValue: 4,
-              breakingValue: eq.counterexampleX ?? -4,
+              breakingValue: pickPlotBreakValue(
+                inner,
+                `sqrt((${inner})^2)`,
+                v,
+                -6,
+                6,
+                4,
+                [-4, -3, -2, -5, -1],
+                -4
+              ),
             }
           : undefined,
     };
@@ -620,8 +659,17 @@ export function analyzeMathWork(
               trueLabel: `True numeric f'(x)`,
               min: -2,
               max: 2,
-              defaultValue: -0.5,
-              breakingValue: studentDerivEq.counterexampleX ?? 1,
+              defaultValue: 0,
+              breakingValue: pickPlotBreakValue(
+                ansExpr,
+                trueDerivStr,
+                detectPrimaryVar(trueDerivStr),
+                -2,
+                2,
+                0,
+                [1, -1, 2, -2],
+                1
+              ),
             }
           : undefined,
     };
@@ -756,7 +804,16 @@ export function analyzeMathWork(
           min: -4,
           max: 6,
           defaultValue: 0,
-          breakingValue: eq.counterexampleX ?? 2,
+          breakingValue: pickPlotBreakValue(
+            ansExpr,
+            origExpr,
+            v,
+            -4,
+            6,
+            0,
+            [2, 3, -2, 1, 4],
+            2
+          ),
         },
       };
     }
@@ -820,7 +877,16 @@ export function analyzeMathWork(
                   min: 0,
                   max: 6,
                   defaultValue: 0,
-                  breakingValue: eq.counterexampleX ?? 2,
+                  breakingValue: pickPlotBreakValue(
+                    ansExpr,
+                    origBinom,
+                    v,
+                    0,
+                    6,
+                    0,
+                    [3, 2, 4, 1, 5],
+                    3
+                  ),
                 }
               : undefined,
         };

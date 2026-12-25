@@ -4,10 +4,10 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20App-Vercel%20Production-0d0e0d?style=for-the-badge&logo=vercel&logoColor=e4f85b)](https://faultline-constructed-2026-delta.vercel.app)
 [![Eval Lab](https://img.shields.io/badge/55--Case%204--Way%20Eval-100%25%20Fragile%20%7C%200%25%20Leak-e4f85b?style=for-the-badge&labelColor=0d0e0d)](https://faultline-constructed-2026-delta.vercel.app/evaluation)
-[![Tests](https://img.shields.io/badge/Vitest-34%2F34%20Passing-157a43?style=for-the-badge)](tests/engine.test.ts)
+[![Tests](https://img.shields.io/badge/Vitest-35%2F35%20Passing-157a43?style=for-the-badge)](tests/engine.test.ts)
 [![License](https://img.shields.io/badge/License-MIT-0d0e0d?style=for-the-badge)](LICENSE)
 
-> Built for **ConstructEd 2026: Build beyond the right answer** · **Live URL:** https://faultline-constructed-2026-delta.vercel.app · **Demo Video (1:36 Full HD):** `demo-video/out/faultline-constructed-2026-demo.mp4` *(YouTube link added once uploaded)*
+> Built for **ConstructEd 2026: Build beyond the right answer** · **Live URL:** https://faultline-constructed-2026-delta.vercel.app · **Demo Video (1:37 Full HD):** `demo-video/out/faultline-constructed-2026-demo.mp4` *(YouTube link added once uploaded)*
 
 ![FaultLine — Beyond the Right Answer](evidence/cover-thumbnail.png)
 
@@ -37,7 +37,7 @@ To eliminate strawman bias, **both LLM baselines receive the COMPLETE 28-node + 
 5. Complete the **Isomorphic Transfer Check** (`POST /api/verify-transfer` — answer keys isolated exclusively server-side in `src/data/transferKeys.ts`; audited **0 keys across all 23 client JS chunks**) to flip the Audit Receipt stamp live to **`TRUE MASTERY`**.
 6. Click **`Paste Your Own Work`** — try **`Load Valid Work (TRUE MASTERY)`** to verify **0% false positives** (`ROOT: CLEAR`, `0 gaps`), or type a custom problem like `Expand (a + 5)²` (`a² + 25`) or bare `-(x - 4)` to trigger **live `mathjs` custom expression plotting** and Layer-1 symbolic LeakGuard protection.
 7. Visit `/evaluation` for the 55-case 4-way 29-edge DAG ablation & honest failure modes, `/pilot` for the Brier Illusion-of-Competence & Hake Gain calibration instrument (with embedded live Counterexample Sandbox), and `/api/health` for live telemetry.
-8. Locally: `npm install && npm run verify` (runs `tsc --noEmit` + **34 Vitest tests** + `next build`).
+8. Locally: `npm install && npm run verify` (runs `tsc --noEmit` + **35 Vitest tests** + `next build`).
 
 ## How it works
 
@@ -55,7 +55,7 @@ Student Work ─► Layer 1: Deterministic Core (real mathjs.compile / mathjs.de
 
 | Component | Status |
 |---|---|
-| Real `mathjs` Symbolic/Derivative Verifier, De-Leaked Generic CS Tracer, 28-Node DAG, 3-Layer LeakGuard | **100% Real** (`src/engine/`, 34 passing Vitest tests) |
+| Real `mathjs` Symbolic/Derivative Verifier, De-Leaked Generic CS Tracer, 28-Node DAG, 3-Layer LeakGuard | **100% Real** (`src/engine/`, 35 passing Vitest tests) |
 | Server-Only Transfer Grading (`src/data/transferKeys.ts`) + Live `/api/diagnose` (`LIVE_HYBRID` verified 10/10 on Vercel) | **100% Real** (`0/23` client JS chunks contain answer keys; `evidence/live-smoke-test.json`) |
 | 55-Case 4-Way Fair Ablation Benchmark (Full 28-Node/29-Edge DAG Parity) | **100% Real** (`npm run eval:bench`, live `gemini-3.1-flash-lite` run logged) |
 | 6 Curated Presets | Instant verified cached traces (`VERIFIED CACHE`, 0 credits burned, live LeakGuard-audited) |
@@ -73,7 +73,7 @@ Student Work ─► Layer 1: Deterministic Core (real mathjs.compile / mathjs.de
 ```bash
 cp .env.example .env.local   # optional GEMINI_API_KEY; deterministic core runs offline too
 npm install
-npm run verify               # tsc --noEmit + 34 Vitest tests + next build
+npm run verify               # tsc --noEmit + 35 Vitest tests + next build
 npm run dev
 # Optional: reproduce the full live 55-case 4-way 29-edge DAG ablation benchmark
 npm run eval:bench

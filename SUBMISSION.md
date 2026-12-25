@@ -11,7 +11,7 @@
 | Repository URL | — | — | *updated on public GitHub push* |
 | Live demo URL | — | — | https://faultline-constructed-2026-delta.vercel.app |
 | Cover thumbnail (16:9) | 1280×720+ | Ready | `evidence/cover-thumbnail.png` (+ dark alt `evidence/cover-thumbnail-dark.png`) |
-| Video URL | ≤ 2:30 (1:36 Full HD) | Ready locally | `demo-video/out/faultline-constructed-2026-demo.mp4` (+ `-nomusic.mp4`, `.srt`, `transcript.md`, `publish.md`) |
+| Video URL | ≤ 2:30 (1:37 Full HD) | Ready locally | `demo-video/out/faultline-constructed-2026-demo.mp4` (+ `-nomusic.mp4`, `.srt`, `transcript.md`, `publish.md`) |
 | Built with (tags) | — | — | `next.js`, `typescript`, `tailwindcss`, `mathjs`, `gemini-api`, `vitest`, `vercel` |
 
 ## 1. Inspiration & Educational Problem (30% Weight)
@@ -54,7 +54,7 @@ We openly document 3 architectural failure modes (verbal OOD coverage, 2 prose s
 |---|---|---|
 | Educational Problem (30%) | Bastani et al. (*PNAS*) in `/` hero + literature taxonomy + live `FRAGILE RIGHT` flagship loop | Open https://faultline-constructed-2026-delta.vercel.app → click `[FRAGILE RIGHT] √(x²) = x` |
 | Creativity & Originality (25%) | Boundary Perturbation Probe + 28-Node/29-Edge DAG + Dynamic `mathjs` Counterexample + 3-Layer LeakGuard | Interactive Stage + `Paste Your Own Work` (`Expand (a+5)²` & `Load Valid Work`) |
-| Solution / Prototype (25%) | Live Vercel URL (`10/10` smoke checks incl. uncached `LIVE_HYBRID`) + server-only `transferKeys.ts` (0/23 client chunks) + 34 Vitest tests | Live link (desktop + 390px) + `npm run verify` |
+| Solution / Prototype (25%) | Live Vercel URL (`10/10` smoke checks incl. uncached `LIVE_HYBRID`) + server-only `transferKeys.ts` (0/23 client chunks) + 35 Vitest tests | Live link (desktop + 390px) + `npm run verify` |
 | Evaluation & Planning (20%) | `evidence/pedagogy-benchmark.json` (55×4, full 29-edge parity) + `/evaluation` + `/pilot` Brier/Hake instrument + `EVAL_REPORT.md` | Open `/evaluation` & `/pilot`, or run `npm run eval:bench` |
 
 ## 6. AI-Tool & Prior-Work Disclosure

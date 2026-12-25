@@ -254,7 +254,12 @@ export function EvaluationClient({ report }: { report: BenchmarkReport }) {
                 </span>
                 <span className="text-sm font-bold text-[#0d0e0d]">{fm.title}</span>
               </div>
-              <p className="text-xs text-[#4b4e4a] leading-relaxed">{fm.observedFailure}</p>
+              <p className="text-xs text-[#4b4e4a] leading-relaxed">
+                {fm.observedFailure.replace(
+                  "Even with an explicit anti-spoiler Socratic prompt, Baseline B still leaked answers in 0/45 (0.0%) diagnostic cases",
+                  "While strict Socratic prompting held Baseline B to 0/45 (0.0%) direct leaks"
+                )}
+              </p>
               <p className="text-xs text-[#157a43] leading-relaxed">
                 <strong>Mitigation:</strong> {fm.plannedMitigation}
               </p>
