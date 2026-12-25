@@ -8,7 +8,7 @@
 | Tagline | 120 | 98/120 | X-raying hidden misconceptions behind "right" answers via prerequisite graphs & zero-leak repairs. |
 | Short description | 250 | 228/250 | AI made getting the right answer free—and turned correct homework into an illusion of competence. FaultLine stress-tests right and wrong work, traces upstream prerequisite gaps on a 28-node DAG, and proves flaws visually. |
 | Suggested Track(s) | — | — | App / Software Development · Machine Learning or AI Workflow (with embedded Prerequisite Curriculum Graph) |
-| Repository URL | — | — | *updated on public GitHub push* |
+| Repository URL | — | — | https://github.com/SaiyidinaFadhailAmal/faultline-constructed-2026 |
 | Live demo URL | — | — | https://faultline-constructed-2026-delta.vercel.app |
 | Cover thumbnail (16:9) | 1280×720+ | Ready | `evidence/cover-thumbnail.png` (+ dark alt `evidence/cover-thumbnail-dark.png`) |
 | Video URL | ≤ 2:30 (1:37 Full HD) | Ready locally | `demo-video/out/faultline-constructed-2026-demo.mp4` (+ `-nomusic.mp4`, `.srt`, `transcript.md`, `publish.md`) |
