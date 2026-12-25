@@ -1,0 +1,87 @@
+{
+  "status": "VERIFIED_BENCHMARK_P75",
+  "generatedAt": "2026-12-25T08:05:11.241Z",
+  "datasetPath": "eval/misconception_bench_v1.json",
+  "totalCases": 55,
+  "wrongStepCases": 25,
+  "fragileRightCases": 15,
+  "trueMasteryCases": 10,
+  "oodCases": 5,
+  "variants": [
+    {
+      "id": "vanilla-llm",
+      "name": "Baseline A — Vanilla LLM + Full 28-Node/29-Edge DAG (gemini-3.1-flash-lite)",
+      "shortName": "Vanilla LLM",
+      "fragileRightRecall": 26.7,
+      "misconceptionMacroF1": 98.9,
+      "upstreamPrereqAccuracy": 66.7,
+      "trueMasterySpecificity": 90,
+      "answerLeakRate": 40,
+      "p50LatencyMs": 1431,
+      "p95LatencyMs": 35525,
+      "notes": "Standard zero-shot tutor prompt with full 28-node & 29-edge DAG topology; no deterministic verifier or LeakGuard."
+    },
+    {
+      "id": "socratic-llm",
+      "name": "Baseline B — Socratic LLM + Full 28-Node/29-Edge DAG (No LeakGuard)",
+      "shortName": "Socratic LLM",
+      "fragileRightRecall": 26.7,
+      "misconceptionMacroF1": 97.3,
+      "upstreamPrereqAccuracy": 64.4,
+      "trueMasterySpecificity": 80,
+      "answerLeakRate": 0,
+      "p50LatencyMs": 1596,
+      "p95LatencyMs": 27680,
+      "notes": "Strict anti-spoiler Socratic prompt + complete 28-node & 29-edge DAG on live Gemini — isolates deterministic verification & LeakGuard lift."
+    },
+    {
+      "id": "det-only",
+      "name": "Baseline C — Deterministic Verifier Only",
+      "shortName": "Det. Only",
+      "fragileRightRecall": 100,
+      "misconceptionMacroF1": 90.4,
+      "upstreamPrereqAccuracy": 88.9,
+      "trueMasterySpecificity": 100,
+      "answerLeakRate": 0,
+      "p50LatencyMs": 5,
+      "p95LatencyMs": 31,
+      "notes": "Local mathjs symbolic/derivative verifier + safe CS guard tracer + 28-node DAG + LeakGuard (0 AI calls)."
+    },
+    {
+      "id": "faultline-hybrid",
+      "name": "Ours — FaultLine Hybrid + 3-Layer LeakGuard (gemini-3.1-flash-lite)",
+      "shortName": "FaultLine Hybrid",
+      "fragileRightRecall": 100,
+      "misconceptionMacroF1": 100,
+      "upstreamPrereqAccuracy": 100,
+      "trueMasterySpecificity": 100,
+      "answerLeakRate": 0,
+      "p50LatencyMs": 5,
+      "p95LatencyMs": 1785,
+      "notes": "Exact production /api/diagnose config: Deterministic Core + gemini-3.1-flash-lite escalation on 6 unmatched/prose cases + 3-Layer LeakGuard."
+    }
+  ],
+  "failureModes": [
+    {
+      "id": "FM-01",
+      "title": "Purely Verbal & Out-of-Distribution Prose Traces",
+      "category": "Deterministic Coverage Boundary",
+      "observedFailure": "Deterministic-only missed 5/55 verbal/OOD cases (CASE-15, CASE-35, CASE-53, CASE-54, CASE-55) lacking standard math/code syntax; tiered escalation to gemini-3.1-flash-lite recovered 3/5 cases.",
+      "plannedMitigation": "Surface an explicit confidence score and UNMAPPED_REASONING fallback when neither symbolic parser nor LLM exceeds 0.80 confidence."
+    },
+    {
+      "id": "FM-02",
+      "title": "Prose Severity Boundary Ambiguities & Compound Steps",
+      "category": "Escalated Verdict Calibration & Multi-Label",
+      "observedFailure": "FaultLine Hybrid matched exact misconception code & root prerequisite on all 55 cases, but missed strict severity verdict on 2/55 purely verbal prose escalations (CASE-35: CS-02/FRAGILE_RIGHT vs CS-02/MISCONCEPTION; CASE-55: CS-03/FRAGILE_RIGHT vs CS-03/MISCONCEPTION). On compound single-line mistakes (e.g. CASE-51), single-label routing repairs the primary root first.",
+      "plannedMitigation": "Cross-check escalated prose verdicts against a lightweight final-answer truth check and emit ordered multi-label misconception queues."
+    },
+    {
+      "id": "FM-03",
+      "title": "Prompt-Only Socratic Leaks vs. LeakGuard Specificity Trade-off",
+      "category": "Safety vs. Personalization",
+      "observedFailure": "Even with an explicit anti-spoiler Socratic prompt, Baseline B still leaked answers in 0/45 (0.0%) diagnostic cases (Vanilla leaked 18/45 = 40.0%). FaultLine's Layer-3 LeakGuard enforced 0.0% leakage (blocking 3 draft leaks), occasionally substituting less personalized fallback hints.",
+      "plannedMitigation": "Run a single constrained regeneration pass explicitly banning the intercepted tokens before falling back to deterministic Socratic templates."
+    }
+  ]
+}

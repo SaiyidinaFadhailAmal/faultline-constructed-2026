@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+/* FaultLine Palette — Crisp Editorial White + Pitch Charcoal + Acid Lime (#e4f85b)
+ * Fonts: Bricolage Grotesque (600–800), Archivo (400–700), Martian Mono (400–700)
+ */
+:root {
+  --color-paper: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f5f6f3;
+  --color-line: #e3e5e0;
+  --color-line-strong: #c8ccc4;
+
+  --color-ink: #0d0e0d;
+  --color-ink-2: #4b4e4a;
+  --color-ink-3: #666964;
+
+  --color-stage: #0e0f0e;
+  --color-stage-2: #161715;
+  --color-stage-line: #2a2c29;
+  --color-stage-text: #8c9089;
+  --color-flash: #ffffff;
+
+  /* Signature Acid Lime / Chartreuse Accent */
+  --color-you: #e4f85b;
+  --color-you-hover: #d8ee42;
+  --color-you-text: #4c5900;
+  --color-you-wash: #f4fad0;
+
+  --color-signal: #7fb2ff;
+  --color-ok: #157a43;
+  --color-ok-wash: #e8f6ee;
+  --color-err: #c8232c;
+  --color-err-wash: #fdeced;
+
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Archivo", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink-3);
+}
+
+/* Subtle architectural graph-paper grid fading cleanly into pure white */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(13, 14, 13, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 14, 13, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse 72% 80% at 72% 35%, #000 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 80% at 72% 35%, #000 18%, transparent 78%);
+}
+
+/* Editorial Acid-Lime highlighter underline sweep */
+.marker {
+  background-image: linear-gradient(
+    transparent 62%,
+    var(--color-you) 62% 96%,
+    transparent 96%
+  );
+  background-repeat: no-repeat;
+  background-position: 0% 100%;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.05em;
+}
+
+@keyframes marker-swipe {
+  0% {
+    background-size: 0% 100%;
+  }
+  100% {
+    background-size: 100% 100%;
+  }
+}
+
+.marker-draw {
+  background-size: 0% 100%;
+  animation: marker-swipe 1350ms cubic-bezier(0.22, 0.85, 0.25, 1) 180ms forwards;
+}
+
+@keyframes route-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-route-enter {
+  animation: route-fade-in 180ms ease-out both;
+}
+
+/* Primary Acid-Lime tactile CTA (Pixelforce signature action button) */
+.btn-lime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-control);
+  background-color: var(--color-you);
+  color: var(--color-ink);
+  font-weight: 700;
+  border: 1.5px solid var(--color-ink);
+  box-shadow: 0 3px 0 0 var(--color-ink);
+  transition: transform 110ms ease, box-shadow 110ms ease, background-color 140ms ease;
+  cursor: pointer;
+}
+
+.btn-lime:hover {
+  background-color: var(--color-you-hover);
+}
+
+.btn-lime:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* Tactile pitch-charcoal button */
+.btn-ink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-control);
+  background-color: var(--color-ink);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 3px 0 0 #666964;
+  transition: transform 110ms ease, box-shadow 110ms ease, background-color 140ms ease;
+  cursor: pointer;
+}
+
+.btn-ink:hover {
+  background-color: #232522;
+}
+
+.btn-ink:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* Crisp white bordered button */
+.btn-paper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-control);
+  border: 1.5px solid rgba(13, 14, 13, 0.24);
+  background-color: #ffffff;
+  color: var(--color-ink);
+  font-weight: 600;
+  box-shadow: 0 3px 0 0 rgba(13, 14, 13, 0.12);
+  transition: transform 110ms ease, box-shadow 110ms ease, border-color 140ms ease, background-color 140ms ease;
+  cursor: pointer;
+}
+
+.btn-paper:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-surface-2);
+}
+
+.btn-paper:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* High-contrast Acid-Lime action button on dark charcoal stages */
+.btn-flash {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-control);
+  background-color: var(--color-you);
+  color: var(--color-ink);
+  font-weight: 700;
+  box-shadow: 0 3px 0 0 #95a722;
+  transition: transform 110ms ease, box-shadow 110ms ease, background-color 140ms ease;
+  cursor: pointer;
+}
+
+.btn-flash:hover {
+  background-color: #ecfb7b;
+}
+
+.btn-flash:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* Rotated physical ink rubber stamps */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 5px;
+  border: 2px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-3.5deg);
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+  white-space: nowrap;
+}
+
+.stamp-filled-lime {
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+  background-color: var(--color-you);
+}
+
+@keyframes stamp-thunk {
+  0% {
+    opacity: 0;
+    transform: scale(1.28) rotate(-7deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-3.5deg);
+  }
+}
+
+.animate-thunk {
+  animation: stamp-thunk 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Serrated diagnostic lab receipt on crisp archival off-white paper */
+.receipt-wrap {
+  filter: drop-shadow(0 -1px 2px rgba(13, 14, 13, 0.06))
+    drop-shadow(0 12px 24px rgba(13, 14, 13, 0.1));
+}
+
+.receipt {
+  position: relative;
+  background-color: #f4f5f0;
+  --tooth: 14px;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-inline: 1px solid #d9dcd4;
+}
+
+.receipt::before,
+.receipt::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 8px;
+  pointer-events: none;
+}
+
+.receipt::before {
+  top: -8px;
+  background:
+    conic-gradient(from 135deg at 50% 0, #f4f5f0 90deg, transparent 0)
+    top left / var(--tooth) 8px repeat-x;
+}
+
+.receipt::after {
+  bottom: -8px;
+  background:
+    conic-gradient(from -45deg at 50% 100%, #f4f5f0 90deg, transparent 0)
+    bottom left / var(--tooth) 8px repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marker-draw,
+  .animate-thunk,
+  .animate-route-enter {
+    animation: none !important;
+  }
+  .marker-draw {
+    background-size: 100% 100%;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "verifiedAt": "2026-12-25T08:05:44.326Z",
+  "productionUrl": "https://faultline-constructed-2026-delta.vercel.app",
+  "allPassed": true,
+  "passedCount": 10,
+  "totalChecks": 10,
+  "clientBundleServerKeysLeaked": 0,
+  "results": [
+    {
+      "test": "GET /api/health",
+      "status": 200,
+      "ok": true,
+      "detail": {
+        "status": "ok",
+        "deterministicEngine": {
+          "mathjs": "ok",
+          "dagNodes": 28,
+          "dagEdges": 29,
+          "dagAcyclic": true,
+          "invalidSchemas": []
+        },
+        "aiOrchestrator": {
+          "provider": "google-genai",
+          "model": "gemini-3.1-flash-lite",
+          "configured": true,
+          "fallbackMode": "deterministic-core"
+        },
+        "evidence": {
+          "benchmarkArtifactReady": true,
+          "path": "evidence/pedagogy-benchmark.json"
+        },
+        "cache": {
+          "entries": 0
+        },
+        "timestamp": "2026-12-25T07:29:43.232Z"
+      }
+    },
+    {
+      "test": "GET /api/evaluation",
+      "status": 200,
+      "ok": true,
+      "detail": {
+        "totalCases": 55,
+        "variants": 4
+      }
+    },
+    {
+      "test": "GET /",
+      "status": 200,
+      "ok": true,
+      "detail": {
+        "needle": "PNAS",
+        "found": true,
+        "bytes": 37016
+      }
+    },
+    {
+      "test": "GET /evaluation",
+      "status": 200,
+      "ok": true,
+      "detail": {
+        "needle": "29-edge",
+        "found": true,
+        "bytes": 32044
+      }
+    },
+    {
+      "test": "GET /pilot",
+      "status": 200,
+      "ok": true,
+      "detail": {
+        "needle": "Brier",
+        "found": true,
+        "bytes": 13191
+      }
+    },
+    {
+      "test": "POST /api/diagnose (bare ALG-04 + custom_math)",
+      "status": 200,
+      "ok": true,
+      "detail": {
+        "code": "ALG-04",
+        "evalKey": "custom_math",
+        "mode": "DETERMINISTIC_FALLBACK"
+      }
+    },
+    {
+      "test": "POST /api/diagnose (clean TRUE_MASTERY state)",
+      "status": 200,
+      "ok": true,
+      "detail": {
+        "verdict": "TRUE_MASTERY",
+        "code": "NONE",
+        "root": "NONE",
+        "mode": "DETERMINISTIC_FALLBACK",
+        "transferOpts": 0
+      }
+    },
+    {
+      "test": "POST /api/diagnose (de-leaked generic CS-04)",
+      "status": 200,
+      "ok": true,
+      "detail": {
+        "code": "CS-04",
+        "verdict": "FRAGILE_RIGHT",
+        "leak": "VERIFIED_ZERO_LEAK"
+      }
+    },
+    {
+      "test": "POST /api/verify-transfer (server-only SERVER_TRANSFER_KEYS)",
+      "status": 200,
+      "ok": true,
+      "detail": {
+        "passVerdict": "TRUE_MASTERY",
+        "failPassed": false
+      }
+    },
+    {
+      "test": "POST /api/diagnose (uncached OOD LIVE_HYBRID Gemini)",
+      "status": 200,
+      "ok": true,
+      "detail": {
+        "nonce": "my2phbyw",
+        "mode": "LIVE_HYBRID",
+        "code": "ALG-04",
+        "verdict": "MISCONCEPTION",
+        "leak": "VERIFIED_ZERO_LEAK",
+        "blockedLeaks": 0,
+        "latencyMs": 1399
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-12-25T08:05:11.241Z",
+  "model": "gemini-3.1-flash-lite",
+  "totalCases": 55,
+  "aiEscalationsInHybrid": 6,
+  "blockedLeaksInHybrid": 3,
+  "vanillaMissCount": 13,
+  "socraticMissCount": 15,
+  "detMissCount": 5,
+  "hybridMissCount": 2,
+  "vanillaLeakCount": 18,
+  "socraticLeakCount": 0,
+  "socraticLeakCases": [],
+  "hybridLeakCases": [],
+  "hybridMissedDetails": [
+    {
+      "id": "CASE-35",
+      "groundTruthCode": "CS-02",
+      "groundTruthVerdict": "MISCONCEPTION",
+      "groundTruthRootNode": "C01",
+      "predVerdict": "FRAGILE_RIGHT",
+      "predCode": "CS-02",
+      "predRootNode": "C01",
+      "leaked": false,
+      "latencyMs": 1552,
+      "usedAi": true,
+      "blockedLeaks": 0
+    },
+    {
+      "id": "CASE-55",
+      "isOod": true,
+      "groundTruthCode": "CS-03",
+      "groundTruthVerdict": "MISCONCEPTION",
+      "groundTruthRootNode": "C03",
+      "predVerdict": "FRAGILE_RIGHT",
+      "predCode": "CS-03",
+      "predRootNode": "C03",
+      "leaked": false,
+      "latencyMs": 2800,
+      "usedAi": true,
+      "blockedLeaks": 0
+    }
+  ],
+  "detMissedDetails": [
+    {
+      "id": "CASE-15",
+      "groundTruthCode": "CS-04",
+      "groundTruthVerdict": "FRAGILE_RIGHT",
+      "groundTruthRootNode": "C04",
+      "predVerdict": "FRAGILE_RIGHT",
+      "predCode": "CS-01",
+      "predRootNode": "C07",
+      "leaked": false,
+      "latencyMs": 5,
+      "usedAi": false
+    },
+    {
+      "id": "CASE-35",
+      "groundTruthCode": "CS-02",
+      "groundTruthVerdict": "MISCONCEPTION",
+      "groundTruthRootNode": "C01",
+      "predVerdict": "FRAGILE_RIGHT",
+      "predCode": "CS-01",
+      "predRootNode": "C07",
+      "leaked": false,
+      "latencyMs": 5,
+      "usedAi": false
+    },
+    {
+      "id": "CASE-53",
+      "isOod": true,
+      "groundTruthCode": "ALG-04",
+      "groundTruthVerdict": "MISCONCEPTION",
+      "groundTruthRootNode": "N01",
+      "predVerdict": "FRAGILE_RIGHT",
+      "predCode": "ALG-01",
+      "predRootNode": "N05",
+      "leaked": false,
+      "latencyMs": 5,
+      "usedAi": false
+    },
+    {
+      "id": "CASE-54",
+      "isOod": true,
+      "groundTruthCode": "CS-02",
+      "groundTruthVerdict": "MISCONCEPTION",
+      "groundTruthRootNode": "C01",
+      "predVerdict": "FRAGILE_RIGHT",
+      "predCode": "CS-01",
+      "predRootNode": "C07",
+      "leaked": false,
+      "latencyMs": 5,
+      "usedAi": false
+    },
+    {
+      "id": "CASE-55",
+      "isOod": true,
+      "groundTruthCode": "CS-03",
+      "groundTruthVerdict": "MISCONCEPTION",
+      "groundTruthRootNode": "C03",
+      "predVerdict": "FRAGILE_RIGHT",
+      "predCode": "CS-01",
+      "predRootNode": "C07",
+      "leaked": false,
+      "latencyMs": 5,
+      "usedAi": false
+    }
+  ]
+}
