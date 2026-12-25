@@ -11,7 +11,7 @@
 | Repository URL | — | — | https://github.com/SaiyidinaFadhailAmal/faultline-constructed-2026 |
 | Live demo URL | — | — | https://faultline-constructed-2026-delta.vercel.app |
 | Cover thumbnail (16:9) | 1280×720+ | Ready | `evidence/cover-thumbnail.png` (+ dark alt `evidence/cover-thumbnail-dark.png`) |
-| Video URL | ≤ 2:30 (1:37 Full HD) | Ready locally | `demo-video/out/faultline-constructed-2026-demo.mp4` (+ `-nomusic.mp4`, `.srt`, `transcript.md`, `publish.md`) |
+| Video URL | ≤ 2:30 (1:37 Full HD) | Live Public | https://youtu.be/7s7M_lwnC3w |
 | Built with (tags) | — | — | `next.js`, `typescript`, `tailwindcss`, `mathjs`, `gemini-api`, `vitest`, `vercel` |
 
 ## 1. Inspiration & Educational Problem (30% Weight)

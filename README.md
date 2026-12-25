@@ -5,6 +5,7 @@
 ### X-raying hidden misconceptions behind "right" answers via upstream prerequisite graphs, live `mathjs` counterexamples, and a deterministic 0.0% answer-leak firewall.
 
 [![Live Demo](https://img.shields.io/badge/Live%20App-Vercel%20Production-0d0e0d?style=for-the-badge&logo=vercel&logoColor=e4f85b)](https://faultline-constructed-2026-delta.vercel.app)
+[![Demo Video](https://img.shields.io/badge/Demo%20Video-Watch%20on%20YouTube-c8232c?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/7s7M_lwnC3w)
 [![55-Case Eval](https://img.shields.io/badge/55--Case%204--Way%20Eval-100%25%20Fragile%20%7C%200%25%20Leak-e4f85b?style=for-the-badge&labelColor=0d0e0d)](https://faultline-constructed-2026-delta.vercel.app/evaluation)
 [![Brier Pilot](https://img.shields.io/badge/Calibration%20Pilot-Brier%20%26%20Hake%20Gain-0d0e0d?style=for-the-badge)](https://faultline-constructed-2026-delta.vercel.app/pilot)
 [![Vitest](https://img.shields.io/badge/Tests-35%2F35%20Passing-157a43?style=for-the-badge)](tests/engine.test.ts)
@@ -12,11 +13,13 @@
 
 **Built for [ConstructEd 2026: Build beyond the right answer](https://constructed-2026.devpost.com/)**
 
-[Live App](https://faultline-constructed-2026-delta.vercel.app) · [55-Case Evaluation Lab](https://faultline-constructed-2026-delta.vercel.app/evaluation) · [5-Min Calibration Pilot](https://faultline-constructed-2026-delta.vercel.app/pilot) · [Health Telemetry](https://faultline-constructed-2026-delta.vercel.app/api/health) · [Full Eval Report](EVAL_REPORT.md) · [Demo Video (1:37 Full HD)](#demo-video)
+[Live App](https://faultline-constructed-2026-delta.vercel.app) · [Watch 1:37 Demo Video](https://youtu.be/7s7M_lwnC3w) · [55-Case Evaluation Lab](https://faultline-constructed-2026-delta.vercel.app/evaluation) · [5-Min Calibration Pilot](https://faultline-constructed-2026-delta.vercel.app/pilot) · [Health Telemetry](https://faultline-constructed-2026-delta.vercel.app/api/health) · [Full Eval Report](EVAL_REPORT.md)
 
 <br />
 
-<img src="evidence/cover-thumbnail.png" alt="FaultLine — Beyond the Right Answer" width="100%" />
+<a href="https://youtu.be/7s7M_lwnC3w">
+  <img src="evidence/cover-thumbnail.png" alt="FaultLine — Beyond the Right Answer (Click to Watch 1:37 Demo Video)" width="100%" />
+</a>
 
 </div>
 
@@ -255,7 +258,7 @@ npm run eval:bench
 
 ## Demo Video
 
-- **Full HD Walkthrough (`1:37`, 1920×1080 @ 30fps, −14.1 LUFS, burned-in subtitles + `.srt`):** *(YouTube link updated immediately upon upload)*
+- **Watch Full HD Walkthrough (`1:37`, 1920×1080 @ 30fps, −14.1 LUFS, burned-in subtitles):** **[https://youtu.be/7s7M_lwnC3w](https://youtu.be/7s7M_lwnC3w)**
   - `0:00` Hook — The +48% vs −17% Wharton *PNAS* AI Learning Paradox
   - `0:12` Fragile-Right Stress-Tester (`√(x²) = x` at `x = 4` → boundary probe `x = −4`)
   - `0:27` 28-Node Upstream Prerequisite DAG (`N07 → N05`)

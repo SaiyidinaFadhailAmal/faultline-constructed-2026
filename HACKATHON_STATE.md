@@ -16,7 +16,7 @@
 | Host capabilities | web y · files y · shell y · browser y · subagents y — last agent: Antigravity |
 | Chosen idea | FaultLine v2 — Beyond-the-Right-Answer Diagnostic Lab (Fragile-Right Stress-Tester + 28-Node Prerequisite DAG + Visual Counterexample Lab + Deterministic Answer-Leak Firewall) |
 | Current score | **8.71 / 10.0** (Final Fresh 4-Lens Panel #3, up from 7.13 → 8.01 → **8.71** · Win Potential: **~27% any prize [21–37%] / ~10% 1st [8–14%]**) |
-| Live URL / Sub budget | **https://faultline-constructed-2026-delta.vercel.app** (public incognito, 10/10 live smoke incl. uncached `LIVE_HYBRID`, serving final 29-edge benchmark) |
+| Live URL / Sub budget | **https://faultline-constructed-2026-delta.vercel.app** · GitHub: **https://github.com/SaiyidinaFadhailAmal/faultline-constructed-2026** · YouTube: **https://youtu.be/7s7M_lwnC3w** |
 
 ## Phase status
 
@@ -48,7 +48,7 @@ Legend: ⬜ todo · ⏳ in progress · 🛑 waiting on user · ✅ done · ⏭ s
 - Blueprint / G1+G2 Lock: Approved `constructed_2026_master_blueprint.md` — 2026-12-24 15:47 WIB
 - Deploy: `"deploy ok vercel, genjot"` — 2026-12-25 13:11 WIB — Vercel production deploy & genjot redeploys
 - Git commit / public repo push: `"submission (+ tambahkan git ok jika boleh commit & push public repo)"` — 2026-12-25 14:33 WIB — local commits completed; waiting on empty GitHub repo URL (no `gh` CLI installed) to push
-- Form submission: none (user submits on Devpost at G6)
+- Form submission: `"LALU SUBMIT KE DEVPOST"` — 2026-12-25 17:20 WIB — user authorized filling & submitting Devpost entry
 
 ## Decisions
 
