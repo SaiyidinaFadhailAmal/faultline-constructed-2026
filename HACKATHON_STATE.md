@@ -15,8 +15,8 @@
 | Submit by (D-6h) | Tue 29 Dec 06:45 WIB |
 | Host capabilities | web y · files y · shell y · browser y · subagents y — last agent: Antigravity |
 | Chosen idea | FaultLine v2 — Beyond-the-Right-Answer Diagnostic Lab (Fragile-Right Stress-Tester + 28-Node Prerequisite DAG + Visual Counterexample Lab + Deterministic Answer-Leak Firewall) |
-| Current score | **8.01 / 10.0** (Fresh 4-Lens Iter-1, up from 7.13 → ~19% any prize [15–26%], ~7% 1st) · Iter-2 engineering fixes deployed & verified (34/34 tests, 0/23 client bundle key leaks); awaiting final 15 benchmark calls (15:00 WIB reset) + Iter-2 fresh re-score |
-| Live URL / Sub budget | **https://faultline-constructed-2026-delta.vercel.app** (public incognito, 0 login wall, Vercel Hobby `wwww-ac25/faultline-constructed-2026`) |
+| Current score | **8.71 / 10.0** (Final Fresh 4-Lens Panel #3, up from 7.13 → 8.01 → **8.71** · Win Potential: **~27% any prize [21–37%] / ~10% 1st [8–14%]**) |
+| Live URL / Sub budget | **https://faultline-constructed-2026-delta.vercel.app** (public incognito, 10/10 live smoke incl. uncached `LIVE_HYBRID`, serving final 29-edge benchmark) |
 
 ## Phase status
 
@@ -30,52 +30,44 @@ Legend: ⬜ todo · ⏳ in progress · 🛑 waiting on user · ✅ done · ⏭ s
 | P3 Ideas — G1 | ✅ | `BRIEF.md` §2 (V1 → Adversarial Critique → V2 `FaultLine` approved) | 2026-12-24 15:50 |
 | P4 PRD / Plan — G2 | ✅ | `BRIEF.md` §3–4, `SUBMISSION.md`, `README.md`, `EVAL_REPORT.md`, `SCORECARD.md` | 2026-12-24 15:50 |
 | P5 Frontend — G3 | ✅ | Next.js 15 + White/Charcoal/Lime UI (`/`, `/evaluation`, `/pilot`), mobile `<640px` swipeable SVG DAG, Bastani *PNAS* hero anchor | 2026-12-25 14:25 |
-| P6 Backend | ✅ | Real `mathjs` compile/derivative verifier, de-leaked CS static tracer, 28-node DAG, fixed Layer-1 `LeakGuard`, server-only `transferKeys.ts`, `gemini-3.1-flash-lite` | 2026-12-25 14:25 |
-| P7 Integration & P7.5 Eval Lab | ✅ | Live 55-case 4-way benchmark (`evidence/pedagogy-benchmark.json`); Iter-2 29-edge DAG rerun checkpointed at 93% (`40/55` Vanilla left = 15 calls after 15:00 WIB reset) | 2026-12-25 14:25 |
-| P8 Testing | ✅ | `npm run verify` green (`tsc` 0 err · **34/34 Vitest tests** · `next build` 10 routes · **0/23 client JS chunks leak keys**) | 2026-12-25 14:26 |
-| P9 Production Deploy | ✅ | Live on **https://faultline-constructed-2026-delta.vercel.app** (`evidence/live-smoke-test.json` verified public incognito) | 2026-12-25 14:29 |
-| P10 Score & Polish — G5 | 🛑 | Fresh Iter-1 `7.13 → 8.01`; Iter-2 fixes deployed; waiting on user at 🛑 **G5** (`lanjut bench 15:00` · `submission` · `revisi: ...`) | 2026-12-25 14:30 |
-| P11 Submission — G6 | ⬜ | Public MIT GitHub repo push, 1280×720 `evidence/cover-thumbnail.png`, 2:15 demo video (`demo-video` skill), final Devpost submit | |
+| P6 Backend | ✅ | Real `mathjs` compile/derivative verifier, de-leaked generic CS tracer, 28-node/29-edge DAG, fixed Layer-1 `LeakGuard`, server-only `transferKeys.ts`, `gemini-3.1-flash-lite` | 2026-12-25 14:25 |
+| P7 Integration & P7.5 Eval Lab | ✅ | Final 55-case 4-way benchmark with **full 28-node + 29-edge DAG parity** (`2026-12-25T08:05:11Z`: FaultLine 100% Fragile/Macro-F1/Root/Valid/0.0% Leak vs Socratic 26.7%/64.4%/80% Valid) | 2026-12-25 15:05 |
+| P8 Testing | ✅ | `npm run verify` green (`tsc` 0 err · **34/34 Vitest tests** · `next build` 10 routes · **0/23 client JS chunks leak keys**) | 2026-12-25 15:31 |
+| P9 Production Deploy | ✅ | Live on **https://faultline-constructed-2026-delta.vercel.app** (`10/10` smoke checks incl. uncached `LIVE_HYBRID` 1399ms) | 2026-12-25 15:09 |
+| P10 Score & Polish — G5 | ✅ | 3 fresh-context panels: `7.13 → 8.01 → 8.71 / 10.0` (Zero P0/P1 blockers) | 2026-12-25 15:35 |
+| P11 Submission — G6 | 🛑 | MIT `LICENSE`, clean git commits on `main` (`0` secrets), 1280×720 cover thumbnails (`evidence/cover-thumbnail.png` + `-dark.png`), Full HD 1:36 MP4 + `-nomusic.mp4` + `.srt` + `transcript.md` + `publish.md` rendered & QA-checked. Waiting on user for GitHub remote push, YouTube upload & Devpost final submit! | 2026-12-25 15:36 |
 
 ## Now
 
-- Current phase: **P10 Score & Polish (🛑 G5)**
-- Waiting on user: 🛑 **G5** — review `8.01` Iter-1 score + deployed Iter-2 hardening and choose next move (`submission` to start P11 video/thumbnail/GitHub repo now · `lanjut bench` after 15:00 WIB to finish last 15 Vanilla 29-edge calls + Iter-2 re-score · `revisi: ...`)
-- Next action: Per user choice, either (a) start P11 deliverables (1280×720 cover thumbnail, 2:15 `demo-video` render, git commit & public GitHub repo upon OK) AND resume the final 15 benchmark calls (~45s) once Gemini daily quota resets at 15:00 WIB, or (b) apply targeted revision.
+- Current phase: **P11 Submission (🛑 G6 — Final Confirm & Publish)**
+- Waiting on user: 🛑 **G6** — (1) review/upload `demo-video/out/faultline-constructed-2026-demo.mp4` (+ `.srt` + thumbnail) to YouTube Public, (2) create empty public GitHub repo & paste remote URL (or run the 2-line push command), (3) submit Devpost form using `SUBMISSION.md` before **Tue Dec 29 12:45 WIB** (target D-6h: **Tue Dec 29 06:45 WIB**).
+- Next action: If user replies with their new GitHub repo URL + YouTube URL, immediately patch `README.md` / `SUBMISSION.md` / `publish.md`, commit & push `main`, and mark P11 ✅!
 
 ## Authorizations (record the user's words and scope)
 
 - Blueprint / G1+G2 Lock: Approved `constructed_2026_master_blueprint.md` — 2026-12-24 15:47 WIB
-- Deploy: `"deploy ok vercel, genjot"` — 2026-12-25 13:11 WIB — Vercel production deploy & genjot redeploys for `wwww-ac25/faultline-constructed-2026`
-- Public repo / git commit & push: **none yet** (ask user before committing/pushing)
-- Form submission: **none yet**
+- Deploy: `"deploy ok vercel, genjot"` — 2026-12-25 13:11 WIB — Vercel production deploy & genjot redeploys
+- Git commit / public repo push: `"submission (+ tambahkan git ok jika boleh commit & push public repo)"` — 2026-12-25 14:33 WIB — local commits completed; waiting on empty GitHub repo URL (no `gh` CLI installed) to push
+- Form submission: none (user submits on Devpost at G6)
 
 ## Decisions
 
 | Date | Decision | By |
 |---|---|---|
 | 2026-12-24 | Adopt `EdTech-Sniper Hybrid v2` + `FaultLine v2` locked core | User (approved blueprint) |
-| 2026-12-25 | Switch model to `gemini-3.1-flash-lite` (`@google/genai`), 55-case 4-way non-strawman ablation, server-only `transferKeys.ts` | Agent + User API key |
-
-## Revision log
-
-| # | Date | Request (user's words) | Change made | Files |
-|---|---|---|---|---|
-| 1 | 2026-12-24 16:05 | "gunakan color pallate UI nya seperti ini" | Switched palette to Pure White + Jet Charcoal + Acid Lime `#e4f85b` | `globals.css`, `DiagnosticWorkbench.tsx`, etc. |
-| 2 | 2026-12-24 17:12 | "beresin semua 6 temuan di atas sekarang" | Fixed `ALG-05`/`CALC-03` math, `CS-04` L3 & TDZ, 390px hero wrap, domain fallback | `counterexampleMath.ts`, `presets.ts`, `DiagnosticWorkbench.tsx` |
-| 3 | 2026-12-25 13:11 | "deploy ok vercel, genjot" (Iter-1) | Real `mathjs` compile/deriv, `TRUE_MASTERY` 0% FPR, dynamic `custom_math` plot, mobile SVG DAG, Brier/Hake `/pilot`, 55×4 Socratic ablation, Bastani *PNAS*, live Vercel deploy | `mathVerifier.ts`, `csTracer.ts`, `hybridPipeline.ts`, `geminiOrchestrator.ts`, `run_bench.ts`, `pilot/page.tsx`, `EvaluationClient.tsx`, `PrerequisiteDagStage.tsx` |
-| 4 | 2026-12-25 14:25 | Iter-2 Adversarial Hardening | Fixed Layer-1 `LeakGuard` space bypass, split server-only `transferKeys.ts` (0/23 client chunks), clean `TRUE_MASTERY` UI, surfaced *PNAS* stat in hero, de-leaked tracers, added 29 `PREREQ_EDGES` to LLM baselines, 34/34 tests, redeployed live | `leakGuard.ts`, `transferKeys.ts`, `presets.ts`, `verify-transfer/route.ts`, `csTracer.ts`, `mathVerifier.ts`, `hybridPipeline.ts`, `DiagnosticWorkbench.tsx`, `geminiOrchestrator.ts`, `run_bench.ts`, `engine.test.ts` |
+| 2026-12-25 | Switch model to `gemini-3.1-flash-lite`, 55×4 fair 29-edge DAG ablation, server-only `transferKeys.ts`, Full HD 1080p30 `demo-video` film | Agent + User |
 
 ## Score history
 
 | Date | Weighted score | Win potential | Reviewer | Main change since last |
 |---|---|---|---|---|
 | 2026-12-24 | 8.85 (7.85 adj) | ~17% any / ~6% 1st | self (`-1.0` haircut) | Pre-code blueprint |
-| 2026-12-25 | 7.13 / 10.0 | ~10% any / ~3% 1st | Fresh 4-Lens Panel | Baseline 40×3 build + first Vercel deploy |
-| 2026-12-25 | **8.01 / 10.0** | **~19% any (15–26%) / ~7% 1st** | Fresh 4-Lens Panel | Genjot Iter-1: real `mathjs`, `TRUE_MASTERY`, 55×4 Socratic bench, Brier/Hake `/pilot`, Bastani *PNAS* |
+| 2026-12-25 | 7.13 / 10.0 | ~10% any / ~3% 1st | Fresh 4-Lens Panel #1 | Baseline 40×3 build + first Vercel deploy |
+| 2026-12-25 | 8.01 / 10.0 | ~19% any (15–26%) / ~7% 1st | Fresh 4-Lens Panel #2 | Genjot Iter-1: real `mathjs`, `TRUE_MASTERY`, 55×4 Socratic bench, Brier/Hake `/pilot`, Bastani *PNAS* |
+| 2026-12-25 | **8.71 / 10.0** | **~27% any (21–37%) / ~10% 1st (8–14%)** | **Fresh 4-Lens Panel #3** | Genjot Iter-2 + P11: `0/23` bundle keys, fixed Layer-1 `LeakGuard`, clean mastery UI, de-leaked tracers, 29-edge DAG parity, `10/10` live smoke, MIT commit, 1280×720 thumbnails, 1:36 Full HD MP4/SRT |
 
 ## Blockers and open questions
 
-- Gemini `gemini-3.1-flash-lite` free tier hit 500 RPD right at case 40/55 of Iter-2 Vanilla rerun; checkpoint saved in `evidence/.bench-checkpoint.json` — only **15 calls (~45s)** remain after daily reset at `15:00 WIB` (in ~30 min).
-- Need user OK before P11 `git commit` + public GitHub repo creation/push and before Devpost submission.
-- Confirm student eligibility (13+, students only) prior to Devpost submission.
+- `gh` CLI not installed on this machine → user creates empty public GitHub repo (e.g., `faultline-constructed-2026`) and runs the 2-line push command (or pastes URL for agent to push).
+- Upload rendered MP4 + SRT to YouTube Public and verify playback in Incognito before swapping into `README.md` & Devpost.
+- Confirm student eligibility (13+, students only) when filling Devpost form. Keep Vercel deploy alive through at least **Jan 5, 2027**.
