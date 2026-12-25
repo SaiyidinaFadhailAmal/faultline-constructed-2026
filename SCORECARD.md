@@ -6,7 +6,7 @@
 
 - **Final Fresh-Context Weighted Score:** **`8.71 / 10.0`** (`+1.58` over Round-1 `7.13 / 10.0`; `+0.70` over Iter-1 `8.01 / 10.0`)
 - **Honest Win Potential (`win_potential.py`, field 35–65, 3 prize slots):** **~27% any prize** (range 21–37%) · **~10% 1st place** (range 8–14%)
-- **Ship Verdict:** **YES — Zero P0/P1 blockers.** Live production verified (`10/10` checks including uncached `LIVE_HYBRID` Gemini `1399ms`), `npm run verify` green (`tsc` 0 err · `34/34` Vitest · `next build`), `0/23` client JS chunks leak keys, MIT git commit clean (`0` secrets), 1280×720 cover thumbnails & 1:36 Full HD MP4/SRT/publish package rendered and motion-checked.
+- **Ship Verdict:** **YES — Zero P0/P1 blockers.** Live production verified (`10/10` checks including uncached `LIVE_HYBRID` Gemini `1399ms` + clamped `custom_math` range `0..6` break `3`), `npm run verify` green (`tsc` 0 err · `35/35` Vitest · `next build`), `0/23` client JS chunks leak keys, MIT git commit clean (`0` secrets), unclipped 1280×720 cover thumbnails & 1:37 Full HD MP4/SRT/publish package rendered and motion-checked.
 - **Live Production URL:** https://faultline-constructed-2026-delta.vercel.app
 
 ---
@@ -18,7 +18,7 @@
 | P3/P4 Pre-Code | Self (`-1.0` haircut) | 9.0 | 9.0 | 8.4 | 9.0 | 8.85 *(7.85 adj)* | ~17% / ~6% | Blueprint only |
 | **Round 1 (Baseline)** | **Fresh 4-Lens Panel #1** | 7.8 | 7.5 | 6.6 | 6.3 | **7.13 / 10.0** | ~10% / ~3% | 40-case 3-way run, 16 tests, first deploy |
 | **Iter-1 (Post-Genjot 1)** | **Fresh 4-Lens Panel #2** | 8.6 | 8.2 | 7.6 | 7.4 | **8.01 / 10.0** | ~19% / ~7% | Real `mathjs` compile/deriv, `TRUE_MASTERY` 0% FPR, 55×4 Socratic ablation, Brier/Hake `/pilot`, Bastani *PNAS*, 30 tests |
-| **Final (Post-Iter-2 + P11)** | **Fresh 4-Lens Panel #3** | **9.0** | **8.7** | **8.6** | **8.4** | **8.71 / 10.0** | **~27% (21–37%) / ~10%** | Zero client-bundle keys (`0/23` chunks), fixed Layer-1 `LeakGuard` spaced polynomials, clean `TRUE_MASTERY` UI, Bastani *PNAS* in `/` hero, de-leaked tracers, **28-node + 29-edge DAG parity** benchmark, `10/10` live smoke incl. `LIVE_HYBRID`, `34/34` tests, MIT commit, 1280×720 thumbnails, 1:36 Full HD MP4/SRT |
+| **Final (Post-Iter-2 + P11)** | **Fresh 4-Lens Panel #3** | **9.0** | **8.7** | **8.6** | **8.4** | **8.71 / 10.0** | **~27% (21–37%) / ~10%** | Zero client-bundle keys (`0/23` chunks), fixed Layer-1 `LeakGuard` spaced polynomials, clean `TRUE_MASTERY` UI, Bastani *PNAS* in `/` hero, de-leaked tracers, **28-node + 29-edge DAG parity** benchmark, `10/10` live smoke incl. `LIVE_HYBRID`, `35/35` tests, MIT commit, unclipped 1280×720 thumbnails, 1:37 Full HD MP4/SRT |
 
 ---
 
